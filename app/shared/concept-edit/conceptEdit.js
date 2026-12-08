@@ -893,13 +893,18 @@ angular.module('singleConceptAuthoringApp').directive('conceptEdit', function ($
         //Keyboard Shortcuts.
 
 
-        scope.$watch(function () {
-          return $rootScope.branchLocked;
-        }, function () {
+        // $rootScope.branchLocked belongs to the task screen and describes the task open there.
+        // Outside a task, e.g. on the project merge page, it may still hold the state of the
+        // last task viewed, so it must not make the concepts read-only.
+        function isTaskBranchLocked() {
+          return !!$routeParams.taskKey && $rootScope.branchLocked === true;
+        }
 
-          console.debug('branch locked', $rootScope.branchLocked);
+        scope.$watch(isTaskBranchLocked, function (branchLocked) {
 
-          if ($rootScope.branchLocked) {
+          console.debug('branch locked', branchLocked);
+
+          if (branchLocked) {
             scope.isStatic = true;
           }
           else if (!scope.static) {

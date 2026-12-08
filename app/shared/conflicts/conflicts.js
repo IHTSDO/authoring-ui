@@ -759,7 +759,10 @@ angular.module('singleConceptAuthoringApp')
 
             var rebaseableStates = ['BEHIND', 'DIVERGED', 'STALE'];
             var branchState = scope.targetBranchState || metadata.branchState;
-            var branchLocked = metadata.branchLocked === true || scope.targetBranchLocked === true || $rootScope.branchLocked === true;
+            // Only the lock state of the branch being rebased counts. $rootScope.branchLocked
+            // belongs to the task screen and still describes the last task opened there,
+            // e.g. a Promoted or Completed one, so it is not used here.
+            var branchLocked = metadata.branchLocked === true || scope.targetBranchLocked === true;
 
             if ($routeParams.taskKey) {
               if (metadata.status === 'Promoted' || metadata.status === 'Completed') {
